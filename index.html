@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AM Premium Activator — GAMETOOL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>ALIGHTMOTION</h1>
+        <div class="sub">PREMIUM GENERATOR</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="sv">0</div><div class="lbl">Kunjungan</div></div>
+      <div class="stat"><div class="num" id="sa">0</div><div class="lbl">Aktivasi</div></div>
+      <div class="stat"><div class="num" id="ss">0</div><div class="lbl">Berhasil</div></div>
+      <div class="stat"><div class="num" id="sf">0</div><div class="lbl">Gagal</div></div>
+    </div>
+    <div class="steps">
+      <div class="step" id="sn1">
+        <div class="bullet" id="sb1">1</div>
+        <div class="txt"><div class="title">Data Akun</div><div class="desc">Email kamu</div></div>
+      </div>
+      <div class="step-line" id="st1"></div>
+      <div class="step" id="sn2">
+        <div class="bullet" id="sb2">2</div>
+        <div class="txt"><div class="title">Verifikasi</div><div class="desc">Magic link / token</div></div>
+      </div>
+      <div class="step-line" id="st2"></div>
+      <div class="step" id="sn3">
+        <div class="bullet" id="sb3">3</div>
+        <div class="txt"><div class="title">Selesai</div><div class="desc">Sistem terotorisasi</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <!-- STEP 1 -->
+    <section class="panel active" id="p1">
+      <h2>Masukkan Email Kamu</h2>
+      <p class="hint">Otentikasi aman untuk aktivasi Akun Premium</p>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="inp-email" placeholder="nama@email.com" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Nama / Order ID <span style="opacity:.4;letter-spacing:1px">(opsional)</span></label>
+        <input type="text" id="inp-order" placeholder="HAMDAN" autocomplete="off">
+      </div>
+      <button class="btn" id="btn1" onclick="sendLink()">Kirim Link Verifikasi →</button>
+      <div class="err" id="err1"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel" id="p2">
+      <h2>Otentikasi Token</h2>
+      <p class="hint">Tempel Magic Link dari kotak masuk Anda</p>
+      <div class="notice" id="notice-email">📧 Link dikirim ke email kamu — cek inbox atau spam.</div>
+      <div class="field">
+        <label>Magic Link / Kode</label>
+        <input type="text" id="inp-magic" placeholder="https://... atau kode aktivasi" autocomplete="off">
+      </div>
+      <button class="btn" id="btn2" onclick="verifyAndActivate()">Verifikasi & Aktivasi →</button>
+      <div class="err" id="err2"></div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="panel" id="p3">
+      <div class="badge">✓ SISTEM TEROTORISASI</div>
+      <h2>Premium Aktif</h2>
+      <p class="hint">Akun kamu sudah terhubung ke server premium.</p>
+      <div class="term" id="term-log"></div>
+      <button class="btn" onclick="resetAll()">↻ Aktivasi Akun Lain</button>
+    </section>
+
+    <!-- VEIL -->
+    <div class="veil" id="veil">
+      <div class="spinner"></div>
+      <p id="veil-txt">Menghubungkan ke Server…</p>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
